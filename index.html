@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ยินดีด้วย!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#fff6b3;
+    font-family:'Mali', cursive;
+    overflow:hidden;
+}
+
+/* กล่อง */
+
+.box{
+    background:white;
+    width:300px;
+    height: 400px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transition:all 0.7s ease;
+    animation:pop 0.8s ease;
+}
+
+/* เด้งตอนโหลด */
+@keyframes pop{
+    0%{transform:scale(0.7); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+}
+
+/* ตอนกดปุ่ม */
+
+.box.expand{
+    width:650px;
+    display:flex;
+    align-items:center;
+    text-align:left;
+}
+
+/* รูป */
+
+.pic{
+    width:200px;
+    border-radius:15px;
+    transition:0.5s;
+}
+
+/* hover รูป */
+.pic:hover{
+    transform:scale(1.05);
+}
+
+.box.expand .pic{
+    margin-right:25px;
+}
+
+/* หัวข้อ */
+
+.title{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+/* ปุ่ม */
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ff8ab3;
+    color:white;
+    font-family:'Mali', cursive;
+    cursor:pointer;
+    animation:wiggle 2s infinite;
+}
+
+/* ปุ่มกระดิก */
+
+@keyframes wiggle{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(2deg);}
+    50%{transform:rotate(0deg);}
+    75%{transform:rotate(-2deg);}
+    100%{transform:rotate(0deg);}
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* ข้อความ */
+
+.msg{
+    opacity:0;
+    transform:translateX(30px);
+    transition:all 0.8s;
+}
+
+/* ตอนแสดง */
+
+.box.expand .msg{
+    opacity:1;
+    transform:translateX(0);
+}
+
+/* ลูกโป่ง */
+
+.balloon{
+    position:absolute;
+    bottom:-100px;
+    width:40px;
+    height:50px;
+    border-radius:50%;
+    animation:float 6s infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+
+<div style="width:100%">
+
+<div class="title">Congratulations Pumpkin ! </div>
+
+<img src="https://scontent.fbkk12-5.fna.fbcdn.net/v/t1.15752-9/645736080_1150742117131832_7327300977015918853_n.png?stp=dst-png_p480x480&_nc_cat=107&ccb=1-7&_nc_sid=0024fc&_nc_ohc=PZT6kRoP25QQ7kNvwEYm8To&_nc_oc=AdmjkZkUQPZKOjgkQupXhJZKURhAMLWU2ui2e27m-l5pbjGupbt97GOmdfO8flC0gHk&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk12-5.fna&_nc_ss=8&oh=03_Q7cD4wGA8ZsGePAcdDSyNcaL_M2u-4sApxQh1RKACTtj2CC6sA&oe=69D5CEFD" class="pic">
+
+<br>
+
+<button onclick="expand()">Click here</button>
+
+</div>
+
+<div class="msg">
+<h2>สอบติดแล้วนะแม่</h2>
+<p>
+ดีใจด้วยจริง ๆ ที่แกสอบติด  
+ขอให้ที่ใหม่เต็มไปด้วยเรื่องดี ๆ มีความสุขกับที่ใหม่ให้มากมาก แกพยายามมาก และเหมาะกับผลที่ออกมาจริงๆ
+เก่ง เง่ง เด่ง มา้กดกดก
+</p>
+</div>
+
+</div>
+
+<script>
+
+function expand(){
+    document.getElementById("box").classList.add("expand");
+}
+
+</script>
+
+<div class="balloon" style="left:10%; background:#ff6b6b;"></div>
+<div class="balloon" style="left:30%; background:#6bc5ff; animation-delay:2s;"></div>
+<div class="balloon" style="left:50%; background:#ffd93d; animation-delay:3s;"></div>
+<div class="balloon" style="left:70%; background:#6bff95; animation-delay:1s;"></div>
+<div class="balloon" style="left:90%; background:#c86bff; animation-delay:4s;"></div>
+
+</body>
+</html>
